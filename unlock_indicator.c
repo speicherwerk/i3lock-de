@@ -22,8 +22,9 @@
 #include "unlock_indicator.h"
 #include "randr.h"
 #include "dpi.h"
+#include "strings.h"
 
-#define BUTTON_RADIUS 90
+#define BUTTON_RADIUS 110
 #define BUTTON_SPACE (BUTTON_RADIUS + 5)
 #define BUTTON_CENTER (BUTTON_RADIUS + 5)
 #define BUTTON_DIAMETER (2 * BUTTON_SPACE)
@@ -156,9 +157,9 @@ static void check_modifier_keys(void) {
 
         /* Replace certain xkb names with nicer, human-readable ones. */
         if (strcmp(mod_name, XKB_MOD_NAME_CAPS) == 0) {
-            mod_name = "Caps Lock";
+            mod_name = STRING_CAPS_LOCK;
         } else if (strcmp(mod_name, XKB_MOD_NAME_NUM) == 0) {
-            mod_name = "Num Lock";
+            mod_name = STRING_NUM_LOCK;
         } else {
             /* Show only Caps Lock and Num Lock, other modifiers (e.g. Shift)
              * leak state about the password. */
@@ -300,20 +301,20 @@ void draw_image(xcb_pixmap_t bg_pixmap, uint32_t *resolution) {
         cairo_set_font_size(ctx, 28.0);
         switch (auth_state) {
             case STATE_AUTH_VERIFY:
-                text = "Verifying…";
+                text = STRING_VERIFYING;
                 break;
             case STATE_AUTH_LOCK:
-                text = "Locking…";
+                text = STRING_LOCKING;
                 break;
             case STATE_AUTH_WRONG:
-                text = "Wrong!";
+                text = STRING_WRONG;
                 break;
             case STATE_I3LOCK_LOCK_FAILED:
-                text = "Lock failed!";
+                text = STRING_LOCK_FAILED;
                 break;
             default:
                 if (unlock_state == STATE_NOTHING_TO_DELETE) {
-                    text = "No input";
+                    text = STRING_NO_INPUT;
                 }
                 if (show_failed_attempts && failed_attempts > 0) {
                     if (failed_attempts > 999) {
