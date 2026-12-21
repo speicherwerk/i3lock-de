@@ -20,6 +20,11 @@ or similar, use existing tooling to do this before passing it to i3lock.
 - i3lock uses PAM and therefore is compatible with LDAP etc.
   On OpenBSD i3lock uses the bsd_auth(3) framework.
 
+About this fork
+---------------
+This fort provides German translations of the user-facing strings. It also
+increases the circle size in order to accommodate the slightly longer texts.
+
 Install
 -------
 
