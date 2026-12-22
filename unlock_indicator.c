@@ -90,6 +90,15 @@ static xcb_visualtype_t *vistype;
 unlock_state_t unlock_state;
 auth_state_t auth_state;
 
+/* UI strings */
+static const char *STRING_CAPS_LOCK = "Feststelltaste";
+static const char *STRING_NUM_LOCK = "Nummernblock";
+static const char *STRING_VERIFYING = "Prüfen …";
+static const char *STRING_LOCKING = "Sperren …";
+static const char *STRING_WRONG = "Falsch!";
+static const char *STRING_LOCK_FAILED = "Sperren fehlgeschlagen!";
+static const char *STRING_NO_INPUT = "Keine Eingabe";
+
 static void string_append(char **string_ptr, const char *appended) {
     char *tmp = NULL;
     if (*string_ptr == NULL) {
@@ -292,7 +301,7 @@ void draw_image(xcb_pixmap_t bg_pixmap, uint32_t *resolution) {
         cairo_set_line_width(ctx, 10.0);
 
         /* Display a (centered) text of the current PAM state. */
-        char *text = NULL;
+        const char *text = NULL;
         /* We don't want to show more than a 3-digit number. */
         char buf[4];
 

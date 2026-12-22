@@ -89,7 +89,6 @@ i3lock_srcs = [
   'dpi.c',
   'i3lock.c',
   'randr.c',
-  'strings.h',
   'unlock_indicator.c',
   'xcb.c',
 ]
